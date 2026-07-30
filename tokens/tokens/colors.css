@@ -1,0 +1,28 @@
+/* SOURR — colour tokens. Values transcribed from __ SOURR Sports Club.fig */
+:root{
+--sourr-white:#FFFFFF;
+--sourr-black:#000000;
+--sourr-orange:#FF3600;
+--sourr-grey:#D9D9D9;
+
+/* semantic */
+--bg-page:var(--sourr-white);
+--bg-invert:var(--sourr-black);
+--bg-accent:var(--sourr-orange);
+--bg-scrim:rgba(0,0,0,0.35);
+--surface-photo:var(--sourr-black);
+
+--text-primary:var(--sourr-black);
+--text-on-photo:var(--sourr-white);
+--text-on-invert:var(--sourr-white);
+--text-on-accent:var(--sourr-white);
+--text-accent:var(--sourr-orange);
+
+--line-hairline:var(--sourr-black);
+--line-accent:var(--sourr-orange);
+--line-on-photo:var(--sourr-white);
+
+--mark-default:var(--sourr-black);
+--mark-on-photo:var(--sourr-white);
+--mark-accent:var(--sourr-orange);
+}

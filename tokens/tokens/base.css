@@ -1,0 +1,8 @@
+/* Minimal global defaults. SOURR sets almost nothing globally on purpose. */
+:root{color-scheme:light}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font-family:var(--font-display);font-weight:var(--weight-display);-webkit-font-smoothing:antialiased}
+a{color:var(--text-primary);text-decoration:none;border-bottom:2px solid var(--sourr-orange)}
+a:hover{color:var(--sourr-orange)}
+::selection{background:var(--sourr-orange);color:var(--sourr-white)}
+@keyframes sourr-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0.001ms!important;animation-iteration-count:1!important}}

@@ -1,0 +1,6 @@
+/* DynaPuff — the SOURR logotype / accent face. Google Fonts, weight 700. */
+@import url("https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&display=swap");
+
+/* Helvetica Neue Bold is the display face in the source file. No binary was
+   supplied, so it resolves through the local/system stack in --font-display
+   (Helvetica Neue -> Helvetica -> Arial). See readme.md > Fonts. */

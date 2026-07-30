@@ -1,0 +1,91 @@
+/* SOURR club site — layout, breakpoints and accessibility affordances.
+   Colour, type and geometry come from the design system's tokens; this file only
+   carries what an inline style cannot express: media queries and focus states. */
+
+:root{--site-gutter:clamp(20px,4vw,63px)}
+
+*{box-sizing:border-box}
+/* Nothing may run out of its frame: long German compounds wrap or hyphenate. */
+h1,h2,h3,p,dt,dd,li,figcaption,blockquote,address,a,button,span{overflow-wrap:anywhere;hyphens:auto}
+h1,h2,h3,blockquote p{text-wrap:balance}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sourr-white);overflow-x:hidden}
+
+/* ---------- focus ---------- */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--sourr-orange);outline-offset:3px}
+
+.skip{position:absolute;left:var(--site-gutter);top:-100px;z-index:100;padding:14px 20px;background:var(--sourr-black);color:var(--sourr-white);font-family:var(--font-display);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:-.03em;transition:top var(--motion-base) var(--motion-ease)}
+.skip:focus{top:12px}
+
+/* ---------- rhythm ---------- */
+.gut{padding-left:var(--site-gutter);padding-right:var(--site-gutter)}
+.sec{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(56px,8vw,120px)}
+
+/* ---------- countdown strip ---------- */
+.nextup{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.hdr-nav{display:flex;gap:2px}
+.hdr-burger{display:none}
+@media (max-width:1080px){
+  .hdr-nav{display:none}
+  .hdr-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px var(--site-gutter) 20px;background:inherit;border-bottom:1px solid rgba(0,0,0,.15)}
+  .hdr-burger{display:inline-flex}
+  .hdr-cta{display:none}
+}
+
+/* ---------- grids ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px}
+.grid-split{display:grid;grid-template-columns:1fr 480px;gap:clamp(32px,5vw,80px);align-items:start}
+.grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+@media (max-width:1380px){.grid-cards{grid-template-columns:repeat(3,1fr)}}
+.grid-2-plain{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,2.6vw,40px)}
+.step-row{display:grid;grid-template-columns:minmax(64px,110px) 1fr;gap:clamp(16px,2.4vw,40px);align-items:start}
+.row{display:grid;grid-template-columns:minmax(120px,180px) 1fr auto;gap:clamp(12px,2vw,24px);align-items:baseline}
+.row-panel{display:grid;grid-template-columns:1fr 380px;gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:1080px){
+  .grid-3{grid-template-columns:1fr}
+  .grid-split{grid-template-columns:1fr}
+  .grid-cards{grid-template-columns:repeat(2,1fr)}
+  .row-panel{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .grid-2{grid-template-columns:1fr}
+  .grid-2-plain{grid-template-columns:1fr}
+  .step-row{grid-template-columns:1fr;gap:10px}
+  .grid-cards{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .row .row-meta{text-align:left}
+}
+
+/* ---------- tiles ---------- */
+.tile{transition:transform 520ms cubic-bezier(.16,1,.3,1)}
+.tile-img{transition:transform 900ms cubic-bezier(.16,1,.3,1)}
+.tile:hover .tile-img{transform:scale(1.05)}
+.linkcard{transition:transform 420ms cubic-bezier(.16,1,.3,1),background 320ms cubic-bezier(.16,1,.3,1)}
+.linkcard:hover{transform:translateX(10px)}
+.linkcard-arrow{display:inline-block;transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.linkcard:hover .linkcard-arrow{transform:translateX(6px)}
+
+/* ---------- decorative line art: hide on small screens, it only adds noise ---------- */
+@media (max-width:760px){.deco{display:none}}
+
+/* ---------- theme toggle ---------- */
+.tweaks{position:fixed;right:16px;bottom:16px;z-index:90;width:max-content}
+
+/* ---------- scroll reveals ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 900ms cubic-bezier(.16,1,.3,1),transform 900ms cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.ken{animation:sourr-ken 30s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes sourr-ken{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track,.ken{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .tile,.tile-img,.linkcard,.linkcard-arrow{transition:none!important;transform:none!important}
+}

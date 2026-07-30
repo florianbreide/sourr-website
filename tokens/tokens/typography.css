@@ -1,0 +1,24 @@
+/* SOURR — typography tokens.
+   Two faces only, both always Bold, both always UPPERCASE. */
+:root{
+--font-display:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+--font-accent:"DynaPuff","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+--weight-display:700;
+--weight-accent:700;
+
+/* size / line-height pairs exactly as used in the source file */
+--type-hero-size:120px;   --type-hero-lh:100px;
+--type-name-size:100px;   --type-name-lh:80px;
+--type-title-size:80px;   --type-title-lh:80px;
+--type-lead-size:60px;    --type-lead-lh:80px;
+--type-stat-size:40px;    --type-stat-lh:40px;
+--type-marquee-size:40px; --type-marquee-lh:34px;
+--type-meta-size:30px;    --type-meta-lh:30px;
+
+--track-display:-0.03em;  /* -0.030em on every Helvetica Neue setting */
+--track-flat:0em;         /* hero + stat settings carry no tracking */
+--track-accent:-0.07em;   /* DynaPuff logotype setting */
+
+--case-all:uppercase; /* @kind other */
+}

@@ -1,0 +1,47 @@
+/* SOURR — layout, spacing & geometry.
+   The system is a poster system: one 1080x1350 canvas, hard edge margins,
+   no cards, no radii, no shadows. */
+:root{
+--canvas-post-w:1080px;
+--canvas-post-h:1350px;
+--canvas-square:1080px;
+--canvas-story-w:1080px;
+--canvas-story-h:1920px;
+--canvas-banner-w:2753px;
+--canvas-banner-h:914px;
+
+/* edge margins measured off the source frames */
+--edge-tight:56px;
+--edge:63px;
+--edge-wide:115px;
+--baseline-top:179px;   /* y of the title block on date slides */
+--baseline-foot:1244px; /* y of the footer wordmark */
+
+--space-1:8px;
+--space-2:16px;
+--space-3:24px;
+--space-4:32px;
+--space-5:50px;
+--space-6:63px;
+--space-7:80px;
+--space-8:120px;
+
+/* the file uses no corner radius on content and no shadows */
+--radius-none:0px;
+--radius-pill:999px;
+--shadow-none:none;
+
+/* hairline weights found on the line-art overlays */
+--stroke-hair:0.5px;
+--stroke-thin:1px;
+--stroke-bold:2.5px;
+
+/* the signature tilted band */
+--marquee-tilt:-3.27deg; /* @kind other */
+--marquee-height:75px;
+--marquee-speed:18s; /* @kind other */
+
+--motion-fast:120ms; /* @kind other */
+--motion-base:220ms; /* @kind other */
+--motion-ease:cubic-bezier(0.2,0.6,0.2,1); /* @kind other */
+}
