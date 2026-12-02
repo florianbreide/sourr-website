@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Vorschau: Seite ist nicht verlinkt und soll nicht in Suchmaschinen landen. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Shop — SOURR Run &amp; Ride Club</title>
+<link rel="icon" href="../assets/sourr-logo-tile.png">
+<link rel="stylesheet" href="../tokens/styles.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<p class="preview caps t-meta">Vorschau · noch nicht öffentlich</p>
+
+<header class="hdr gut">
+  <a class="logo" href="../site/" aria-label="SOURR Startseite"><img src="../assets/sourr-wordmark-black.svg" alt="SOURR"></a>
+  <button class="btn caps t-meta" type="button" id="open-cart" aria-haspopup="dialog"><span>Warenkorb (<span id="count">0</span>)</span></button>
+</header>
+
+<main id="main">
+  <section class="intro gut" aria-labelledby="shop-h">
+    <p class="caps t-meta orange" style="margin:0 0 clamp(16px,2vw,28px)">Merch</p>
+    <h1 id="shop-h" class="caps t-title">Trag den Club. Nicht nur <span class="accent">dienstags.</span></h1>
+    <p class="body">Shirt, Longsleeve und Sticker. Bestellen, bezahlen, beim nächsten Lauf abholen.</p>
+  </section>
+
+  <ul class="grid" id="products" aria-label="Produkte"></ul>
+
+  <p class="note gut body" id="note"></p>
+</main>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="wrap">
+    <div class="top">
+      <h2 id="cart-h" class="caps t-lead">Warenkorb</h2>
+      <button class="btn ghost caps t-meta" type="button" id="close-cart">Zu</button>
+    </div>
+    <ul id="cart-items"></ul>
+    <p class="empty body" id="cart-empty">Noch nichts drin.</p>
+    <div class="bottom">
+      <p class="sum caps t-meta" style="margin:0"><span>Summe</span><span id="total">0,00 €</span></p>
+      <p class="body" style="margin:0;font-size:16px">Alle Preise inkl. MwSt. Abholung in Meschede, kein Versand.</p>
+      <button class="btn block caps t-meta" type="button" id="checkout">Zahlungspflichtig bestellen</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast caps" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="products.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

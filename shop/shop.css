@@ -1,0 +1,79 @@
+/* SOURR Shop — nutzt die Tokens der Hauptseite. Radius 0, keine Schatten. */
+:root{--site-gutter:clamp(20px,4vw,63px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+h1,h2,h3,p,li,a,button,span{overflow-wrap:anywhere;hyphens:auto}
+body{margin:0;background:var(--sourr-white)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--sourr-orange);outline-offset:3px}
+
+.caps{text-transform:uppercase;font-family:var(--font-display);font-weight:700}
+.body{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.45;font-size:clamp(16px,1.25vw,24px)}
+.t-title{font-size:clamp(32px,4.8vw,80px);line-height:1;letter-spacing:-.03em}
+.t-lead{font-size:clamp(22px,2.9vw,60px);line-height:1.06;letter-spacing:-.03em}
+.t-meta{font-size:clamp(19px,1.55vw,30px);line-height:1.2;letter-spacing:-.03em}
+.accent{font-family:var(--font-accent);letter-spacing:-.07em;margin-left:.14em}
+.orange{color:var(--sourr-orange)}
+.gut{padding-left:var(--site-gutter);padding-right:var(--site-gutter)}
+
+.preview{background:var(--sourr-orange);color:var(--sourr-black);padding:10px var(--site-gutter);margin:0}
+
+.hdr{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;background:var(--sourr-white);border-bottom:1px solid rgba(0,0,0,.18)}
+.hdr a.logo{border:0;display:inline-flex}
+.hdr a.logo img{width:112px;height:auto;display:block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:clamp(12px,1.4vw,18px) clamp(18px,2.4vw,34px);border:0;border-radius:0;background:var(--sourr-orange);color:var(--sourr-white);cursor:pointer;text-decoration:none;transition:background 280ms var(--ease),color 280ms var(--ease)}
+.btn:hover{background:var(--sourr-black);color:var(--sourr-white)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.ghost:hover{background:var(--sourr-orange);color:var(--sourr-white);border-color:var(--sourr-orange)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.block{width:100%}
+
+.intro{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(32px,4vw,64px)}
+.intro h1{margin:0}
+.intro p{margin:clamp(16px,2vw,28px) 0 0;max-width:42ch}
+
+.grid{list-style:none;margin:0;padding:0 var(--site-gutter);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+.card{display:flex;flex-direction:column;background:var(--sourr-black);color:var(--sourr-white)}
+.card .ph{aspect-ratio:4/5;background:var(--sourr-grey);display:flex;align-items:center;justify-content:center;color:var(--sourr-black);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .in{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:14px;flex:1}
+.card h2{margin:0}
+.card p{margin:0}
+.card .price{color:var(--sourr-orange)}
+.card .push{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+
+.sizes{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sizes legend{padding:0;margin-bottom:8px}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 12px;border:2px solid var(--sourr-white);transition:background 280ms var(--ease)}
+.sizes input:checked + span{background:var(--sourr-white);color:var(--sourr-black)}
+.sizes input:focus-visible + span{outline:3px solid var(--sourr-orange);outline-offset:3px}
+.sizes.err span{border-color:var(--sourr-orange)}
+.err-msg{color:var(--sourr-orange);min-height:1.2em;font-size:19px}
+
+.note{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(56px,8vw,120px);max-width:60ch}
+
+/* Warenkorb als Dialog von rechts */
+dialog.cart{margin:0 0 0 auto;height:100%;max-height:none;width:min(520px,100%);max-width:100%;border:0;border-left:2px solid var(--sourr-black);padding:0;background:var(--sourr-white);color:var(--sourr-black)}
+dialog.cart::backdrop{background:rgba(0,0,0,.55)}
+.cart .wrap{display:flex;flex-direction:column;height:100%}
+.cart .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--site-gutter);border-bottom:1px solid rgba(0,0,0,.18)}
+.cart .top h2{margin:0}
+.cart ul{list-style:none;margin:0;padding:0 var(--site-gutter);flex:1;overflow:auto}
+.cart li{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.18)}
+.cart li p{margin:0}
+.qty{display:flex;align-items:center;gap:0}
+.qty button{min-width:44px;min-height:44px;border:2px solid var(--sourr-black);background:transparent;cursor:pointer;font:inherit}
+.qty output{min-width:44px;text-align:center}
+.rm{background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sourr-orange);text-decoration-thickness:2px;text-underline-offset:4px;font:inherit;color:inherit;justify-self:end}
+.cart .bottom{padding:20px var(--site-gutter) 28px;border-top:2px solid var(--sourr-black);display:flex;flex-direction:column;gap:14px}
+.cart .sum{display:flex;justify-content:space-between}
+.cart .empty{padding:28px var(--site-gutter)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--sourr-black);color:var(--sourr-white);padding:14px 20px;z-index:60;max-width:calc(100% - 40px)}
+
+@media (prefers-reduced-motion:reduce){.btn,.sizes span{transition:none}}
