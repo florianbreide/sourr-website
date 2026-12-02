@@ -11,42 +11,75 @@
 <link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<p class="preview caps t-meta">Vorschau · noch nicht öffentlich</p>
+<p class="preview caps s">Vorschau · noch nicht öffentlich</p>
+<div class="band caps s" aria-hidden="true"><div class="band-track" id="band"></div></div>
 
-<header class="hdr gut">
-  <a class="logo" href="../site/" aria-label="SOURR Startseite"><img src="../assets/sourr-wordmark-black.svg" alt="SOURR"></a>
-  <button class="btn caps t-meta" type="button" id="open-cart" aria-haspopup="dialog"><span>Warenkorb (<span id="count">0</span>)</span></button>
+<header class="hdr caps s">
+  <nav aria-label="Hauptnavigation">
+    <a class="tlink" href="#/" id="nav-shop">Shop</a>
+    <a class="tlink" href="../site/">Club</a>
+  </nav>
+  <a class="logo" href="#/" aria-label="SOURR Shop, Übersicht"><img src="../assets/sourr-wordmark-black.svg" alt="SOURR"></a>
+  <div class="right"><button class="tlink" type="button" id="open-cart" aria-haspopup="dialog">Warenkorb (<span id="count">0</span>)</button></div>
 </header>
 
-<main id="main">
-  <section class="intro gut" aria-labelledby="shop-h">
-    <p class="caps t-meta orange" style="margin:0 0 clamp(16px,2vw,28px)">Merch</p>
-    <h1 id="shop-h" class="caps t-title">Trag den Club. Nicht nur <span class="accent">dienstags.</span></h1>
-    <p class="body">Shirt, Longsleeve und Sticker. Bestellen, bezahlen, beim nächsten Lauf abholen.</p>
+<main id="main" tabindex="-1">
+  <!-- Übersicht -->
+  <section id="view-list" aria-labelledby="list-h">
+    <div class="head">
+      <h1 id="list-h" class="caps">Merch</h1>
+      <p class="caps s muted" id="n-items" style="margin:0"></p>
+    </div>
+    <ul class="grid" id="products"></ul>
+    <p class="note body muted" id="note"></p>
   </section>
 
-  <ul class="grid" id="products" aria-label="Produkte"></ul>
-
-  <p class="note gut body" id="note"></p>
+  <!-- Produktseite -->
+  <section id="view-product" class="pdp" aria-labelledby="pdp-h" hidden>
+    <div class="gallery" id="gallery"></div>
+    <div class="panel">
+      <a class="tlink caps s back" href="#/">← Alle Produkte</a>
+      <div class="titlerow caps">
+        <h1 id="pdp-h"></h1>
+        <p class="m" id="pdp-price"></p>
+      </div>
+      <p class="s muted" style="margin-top:-12px">inkl. MwSt. · Abholung in Meschede</p>
+      <p class="body" id="pdp-text"></p>
+      <fieldset class="sizes caps s" id="pdp-sizes"></fieldset>
+      <p class="err-msg caps" id="pdp-err" aria-live="polite"></p>
+      <button class="btn caps m" type="button" id="pdp-add">In den Warenkorb</button>
+      <div class="info" id="pdp-info"></div>
+    </div>
+  </section>
 </main>
+
+<footer class="ftr caps s">
+  <img src="../assets/sourr-wordmark-white.svg" alt="SOURR">
+  <nav aria-label="Rechtliches">
+    <a class="tlink" href="../site/">Startseite</a>
+    <span class="tlink muted">Impressum (folgt)</span>
+    <span class="tlink muted">Datenschutz (folgt)</span>
+    <span class="tlink muted">Widerruf (folgt)</span>
+  </nav>
+</footer>
 
 <dialog class="cart" id="cart" aria-labelledby="cart-h">
   <div class="wrap">
-    <div class="top">
-      <h2 id="cart-h" class="caps t-lead">Warenkorb</h2>
-      <button class="btn ghost caps t-meta" type="button" id="close-cart">Zu</button>
+    <div class="top caps s">
+      <h2 id="cart-h" class="m">Warenkorb</h2>
+      <button class="tlink" type="button" id="close-cart">Schließen</button>
     </div>
     <ul id="cart-items"></ul>
-    <p class="empty body" id="cart-empty">Noch nichts drin.</p>
+    <p class="empty body muted" id="cart-empty">Noch nichts drin.</p>
     <div class="bottom">
-      <p class="sum caps t-meta" style="margin:0"><span>Summe</span><span id="total">0,00 €</span></p>
-      <p class="body" style="margin:0;font-size:16px">Alle Preise inkl. MwSt. Abholung in Meschede, kein Versand.</p>
-      <button class="btn block caps t-meta" type="button" id="checkout">Zahlungspflichtig bestellen</button>
+      <p class="sum caps m"><span>Summe</span><span id="total">0,00 €</span></p>
+      <p class="body muted" id="cart-pickup" style="margin:0;font-size:13px"></p>
+      <button class="btn caps m" type="button" id="checkout">Zahlungspflichtig bestellen</button>
     </div>
   </div>
 </dialog>
 
-<div class="toast caps" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="toast caps s" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="products.js"></script>
 <script src="shop.js"></script>

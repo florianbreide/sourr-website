@@ -1,13 +1,96 @@
-/* SOURR Shop — Produktliste und Warenkorb.
+/* SOURR Shop — Übersicht, Produktseite und Warenkorb.
+   Adressen: #/ = Übersicht, #/tshirt = Produktseite (id aus products.js).
    Der Warenkorb liegt im localStorage des Browsers. Bezahlt wird später über
    Stripe Checkout; dafür ruft der Button /api/checkout auf (Server-Funktion,
    kommt mit dem Umzug zu Cloudflare). Bis dahin erscheint ein Hinweis. */
 (function () {
   const KEY = "sourr-cart";
+  const A = "../assets/";
   const $ = (id) => document.getElementById(id);
   const euro = (c) => (c / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
   const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const photoHtml = (p, i, alt) => p.photos[i]
+    ? `<img src="${A + esc(p.photos[i])}" alt="${alt ? esc(alt) : ""}" loading="lazy"${i ? ' class="alt"' : ""}>`
+    : "";
+  const noPhoto = `<span class="none caps s">Foto folgt</span>`;
+
+  /* ---------- Laufband + feste Texte ---------- */
+  const run = `<span>${esc(SHOP_BANNER)}</span>`.repeat(6);
+  $("band").innerHTML = run + run;
+  $("note").textContent = SHOP_PICKUP;
+  $("cart-pickup").textContent = SHOP_PICKUP;
+  $("n-items").textContent = PRODUCTS.length + " Artikel";
+
+  /* ---------- Übersicht ---------- */
+  $("products").innerHTML = PRODUCTS.map((p) => `
+    <li class="item">
+      <a href="#/${p.id}">
+        <div class="ph">
+          ${p.badge ? `<span class="badge caps s">${esc(p.badge)}</span>` : ""}
+          ${p.photos.length ? photoHtml(p, 0, p.name) + photoHtml(p, 1, "") : noPhoto}
+        </div>
+        <div class="meta caps s"><span class="name">${esc(p.name)}</span><span>${euro(p.price)}</span></div>
+      </a>
+    </li>`).join("");
+
+  /* ---------- Produktseite ---------- */
+  let current = null;
+  function showProduct(p) {
+    current = p;
+    $("pdp-h").textContent = p.name;
+    $("pdp-price").textContent = euro(p.price);
+    $("pdp-text").textContent = p.text;
+    $("gallery").innerHTML = p.photos.length
+      ? p.photos.map((f, i) => `<div class="ph"><img src="${A + esc(f)}" alt="${i ? "" : esc(p.name)}"></div>`).join("")
+      : `<div class="ph">${noPhoto}</div>`;
+    const sz = $("pdp-sizes");
+    sz.classList.remove("err");
+    $("pdp-err").textContent = "";
+    sz.hidden = !p.sizes;
+    sz.innerHTML = p.sizes
+      ? `<legend>Größe</legend><div class="row">${p.sizes.map((s) =>
+          `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</div>`
+      : "";
+    $("pdp-info").innerHTML = (p.info || []).map((r) =>
+      `<details><summary class="caps s">${esc(r.h)}</summary><p class="body">${esc(r.p)}</p></details>`).join("");
+    document.title = p.name + " — SOURR Shop";
+  }
+
+  $("pdp-sizes").addEventListener("change", () => {
+    $("pdp-sizes").classList.remove("err");
+    $("pdp-err").textContent = "";
+  });
+  $("pdp-add").addEventListener("click", () => {
+    const p = current;
+    let size = null;
+    if (p.sizes) {
+      const picked = document.querySelector('#pdp-sizes input[name="size"]:checked');
+      if (!picked) {
+        $("pdp-sizes").classList.add("err");
+        $("pdp-err").textContent = "Bitte erst eine Größe wählen.";
+        return;
+      }
+      size = picked.value;
+    }
+    add(p.id, size);
+    toast(`${p.name}${size ? " · " + size : ""} liegt im Warenkorb`);
+  });
+
+  /* ---------- einfache Navigation über die Adresse ---------- */
+  function route() {
+    const id = location.hash.replace(/^#\/?/, "");
+    const p = byId[id];
+    $("view-list").hidden = !!p;
+    $("view-product").hidden = !p;
+    $("nav-shop").setAttribute("aria-current", p ? "false" : "page");
+    if (p) showProduct(p);
+    else document.title = "Shop — SOURR Run & Ride Club";
+    window.scrollTo(0, 0);
+    if (route.ran) $("main").focus({ preventScroll: true });
+    route.ran = true;
+  }
+  window.addEventListener("hashchange", route);
 
   /* ---------- Warenkorb-Speicher ---------- */
   function load() {
@@ -29,56 +112,6 @@
     save();
   }
 
-  /* ---------- Produktkarten ---------- */
-  function cardHtml(p) {
-    const photo = p.photo
-      ? `<img src="../assets/${esc(p.photo)}" alt="${esc(p.name)}">`
-      : `<span class="caps t-meta">Foto folgt</span>`;
-    const sizes = p.sizes
-      ? `<fieldset class="sizes" id="sz-${p.id}">
-           <legend class="caps" style="font-size:19px">Größe</legend>
-           ${p.sizes.map((s) => `<label><input type="radio" name="size-${p.id}" value="${esc(s)}"><span class="caps">${esc(s)}</span></label>`).join("")}
-         </fieldset>
-         <p class="err-msg caps" id="err-${p.id}" aria-live="polite"></p>`
-      : "";
-    return `<li class="card">
-      <div class="ph">${photo}</div>
-      <div class="in">
-        <h2 class="caps t-lead">${esc(p.name)}</h2>
-        <p class="price caps t-meta">${euro(p.price)}</p>
-        <p class="body">${esc(p.text)}</p>
-        <div class="push">
-          ${sizes}
-          <button class="btn caps t-meta" type="button" data-add="${p.id}">In den Warenkorb</button>
-        </div>
-      </div>
-    </li>`;
-  }
-  $("products").innerHTML = PRODUCTS.map(cardHtml).join("");
-  $("note").textContent = SHOP_NOTE;
-
-  $("products").addEventListener("change", (e) => {
-    const fs = e.target.closest(".sizes");
-    if (fs) { fs.classList.remove("err"); $("err-" + fs.id.slice(3)).textContent = ""; }
-  });
-  $("products").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-add]");
-    if (!btn) return;
-    const p = byId[btn.dataset.add];
-    let size = null;
-    if (p.sizes) {
-      const picked = document.querySelector(`input[name="size-${p.id}"]:checked`);
-      if (!picked) {
-        $("sz-" + p.id).classList.add("err");
-        $("err-" + p.id).textContent = "Bitte erst eine Größe wählen.";
-        return;
-      }
-      size = picked.value;
-    }
-    add(p.id, size);
-    toast(`${p.name}${size ? " · " + size : ""} liegt im Warenkorb`);
-  });
-
   /* ---------- Warenkorb-Anzeige ---------- */
   function render() {
     const count = cart.reduce((n, l) => n + l.qty, 0);
@@ -89,15 +122,17 @@
     $("checkout").disabled = cart.length === 0;
     $("cart-items").innerHTML = cart.map((l, i) => {
       const p = byId[l.id];
+      const label = p.name + (l.size ? " · " + l.size : "");
       return `<li>
-        <p class="caps t-meta">${esc(p.name)}${l.size ? " · " + esc(l.size) : ""}</p>
-        <p class="caps t-meta">${euro(p.price * l.qty)}</p>
-        <div class="qty" role="group" aria-label="Anzahl ${esc(p.name)}${l.size ? " " + esc(l.size) : ""}">
+        <div class="thumb">${photoHtml(p, 0, "")}</div>
+        <p class="caps s">${esc(label)}</p>
+        <p class="caps s">${euro(p.price * l.qty)}</p>
+        <div class="qty caps s" role="group" aria-label="Anzahl ${esc(label)}">
           <button type="button" data-dec="${i}" aria-label="Eins weniger">−</button>
-          <output class="caps t-meta">${l.qty}</output>
+          <output>${l.qty}</output>
           <button type="button" data-inc="${i}" aria-label="Eins mehr">+</button>
         </div>
-        <button type="button" class="rm body" data-rm="${i}">Entfernen</button>
+        <button type="button" class="rm caps s" data-rm="${i}" aria-label="${esc(label)} entfernen">Entfernen</button>
       </li>`;
     }).join("");
   }
@@ -144,4 +179,5 @@
   }
 
   render();
+  route();
 })();

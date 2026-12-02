@@ -1,34 +1,55 @@
 /* SOURR Shop — Produktdaten.
    Preise in Cent (3000 = 30,00 €). Alle Preise, Texte und Größen sind
    PLATZHALTER und müssen vor dem Start bestätigt werden.
-   photo: Dateiname in /assets. null = grauer Platzhalter "Foto folgt". */
+
+   photos: Dateinamen in /assets, das erste Foto ist das Hauptbild, das zweite
+           erscheint beim Drüberfahren in der Übersicht. Leer = "Foto folgt".
+   badge:  kleines Etikett oben links auf dem Bild, z. B. "Neu". null = keins.
+   info:   aufklappbare Zeilen auf der Produktseite. */
 
 const PRODUCTS = [
-  {
-    id: "stickerset",
-    name: "Sticker Set",
-    price: 500,
-    sizes: null,
-    text: "Ein Set SOURR-Sticker für Flasche, Rad und Laptop.",
-    photo: null,
-  },
   {
     id: "tshirt",
     name: "T-Shirt",
     price: 3000,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    badge: "Neu",
     text: "Das Club-Shirt. Zum Laufen, für danach und für alles dazwischen.",
-    photo: null,
+    photos: [],
+    info: [
+      { h: "Material", p: "Folgt." },
+      { h: "Passform", p: "Fällt normal aus. Zwischen zwei Größen lieber die größere nehmen." },
+    ],
   },
   {
     id: "longsleeve",
     name: "Longsleeve",
     price: 4000,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    badge: "Neu",
     text: "Für die Dienstage, an denen es um 18 Uhr schon dunkel ist.",
-    photo: null,
+    photos: [],
+    info: [
+      { h: "Material", p: "Folgt." },
+      { h: "Passform", p: "Fällt normal aus. Zwischen zwei Größen lieber die größere nehmen." },
+    ],
+  },
+  {
+    id: "stickerset",
+    name: "Sticker Set",
+    price: 500,
+    sizes: null,
+    badge: null,
+    text: "Ein Set SOURR-Sticker für Flasche, Rad und Laptop.",
+    photos: [],
+    info: [
+      { h: "Inhalt", p: "Folgt." },
+    ],
   },
 ];
 
-/* Hinweis unter den Produkten. */
-const SHOP_NOTE = "Abholung beim Dienstagslauf an der Le-Puy-Straße 15 in Meschede. Kein Versand.";
+/* Laufband ganz oben. */
+const SHOP_BANNER = "Abholung beim Dienstagslauf in Meschede";
+
+/* Steht auf jeder Produktseite unter dem Preis und im Warenkorb. */
+const SHOP_PICKUP = "Abholung beim Dienstagslauf an der Le-Puy-Straße 15, 59872 Meschede. Kein Versand.";
